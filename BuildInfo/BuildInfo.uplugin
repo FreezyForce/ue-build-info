@@ -1,0 +1,31 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "FriendlyName": "Build Info",
+  "Description": "Embeds build numbers and Git metadata in Unreal Engine builds.",
+  "Category": "Developer",
+  "CreatedBy": "Freezy Force",
+  "CreatedByURL": "https://freezyforce.ru",
+  "DocsURL": "https://github.com/FreezyForce/ue-build-info",
+  "CanContainContent": false,
+  "Installed": false,
+  "SupportedTargetPlatforms": [
+    "Win64"
+  ],
+  "Modules": [
+    {
+      "Name": "FreezyForceBuildInfo",
+      "Type": "Runtime",
+      "LoadingPhase": "Default",
+      "PlatformAllowList": [
+        "Win64"
+      ]
+    }
+  ],
+  "PreBuildSteps": {
+    "Win64": [
+      "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"$(PluginDir)\\Scripts\\Write-BuildInfo.ps1\" -ProjectFile \"$(ProjectFile)\" -TargetName \"$(TargetName)\" -TargetPlatform \"$(TargetPlatform)\" -TargetConfiguration \"$(TargetConfiguration)\" -TargetType \"$(TargetType)\""
+    ]
+  }
+}
